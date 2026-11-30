@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 # Define input files and output directory --> check config.py for input files and output directory
 from config import (
-    PROJ,
     RAW_FASTQ,
     FASTQC_RAW_DIR,
     TRIMMED_DIR,

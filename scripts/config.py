@@ -10,8 +10,7 @@ if local_bin not in os.environ.get("PATH", ""):
     os.environ["PATH"] = f"{local_bin}:{os.environ.get('PATH', '')}"
 
 # Inputs
-RAW_DIR = PROJ / "raw_reads"                             # folder holding raw FASTQ files
-RAW_FASTQ = PROJ / "data" / "FC20150701_1.fq.gz"         # pooled (multiplexed) Ion Torrent reads
+RAW_FASTQ = PROJ / "data" / "FC20150701_1.fq.gz"         # folder holding raw FASTQ files
 BARCODES = PROJ / "data" / "FC20150701_1_barcodes.txt"   # barcode <TAB/space> output-file-name
 
 R1_SUFFIX = "_R1.fastq.gz"                               # how read 1 file names end
