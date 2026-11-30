@@ -23,19 +23,10 @@ def check_tools_installed():
     for tool in ("fastqc", "cutadapt"):
         if shutil.which(tool) is None:
             sys.exit(f"ERROR: '{tool}' not found. Is the conda environment with it activated?")
+        else:
+            print(f"Found {tool} at {shutil.which(tool)}")
 
-if shutil.which("fastqc") is None:
-    print("FastQC is not installed or is not in PATH.")
-    sys.exit(1)
-else:
-    print("FastQC is installed.")
 
-# Check if input files exist, prompt user to check file paths if not found
-if not RAW_FASTQ.exists():
-    print(f"Input file {RAW_FASTQ} does not exist. Please check the file path.")
-    sys.exit(1)
-else:
-    print(f"Input file {RAW_FASTQ} found.")
 # Run fastqc on input files
 
 def run_command(cmd, log_path):
