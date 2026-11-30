@@ -4,20 +4,30 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+# Define input files and output directory --> check config.py for input files and output directory
+from scripts.config import (
+    RAW_FASTQ,
+    FASTQC_RAW_DIR,
+    TRIMMED_DIR,
+    FASTQC_TRIMMED_DIR,
+    ADAPTER,
+    MIN_QUALITY,
+    QUAL_TRIM,
+    MIN_LENGTH
+)
 # Check if dependencies are installed, prompt user to install if needed
 def check_tools_installed():
     """Stop early, with a clear message, if a required program is missing."""
     for tool in ("fastqc", "cutadapt"):
         if shutil.which(tool) is None:
             sys.exit(f"ERROR: '{tool}' not found. Is the conda environment with it activated?")
-            
+
 if shutil.which("fastqc") is None:
     print("FastQC is not installed or is not in PATH.")
     sys.exit(1)
 else:
     print("FastQC is installed.")
-# Define input files and output directory --> check config.py for input files and output directory
-from scripts.config import RAW_FASTQ, FASTQC_RAW_DIR, TRIMMED_DIR, FASTQC_TRIMMED_DIR, ADAPTER, MIN_QUALITY, QUAL_TRIM, MIN_LENGTH
+
 # Check if input files exist, prompt user to check file paths if not found
 if not RAW_FASTQ.exists():
     print(f"Input file {RAW_FASTQ} does not exist. Please check the file path.")
@@ -35,7 +45,7 @@ def run_command(cmd, log_path):
         except subprocess.CalledProcessError:
             sys.exit(f"ERROR: {cmd[0]} failed. Details are in {log_path}")
 
-# Run fastqc aave the output to the specified directory --> check config.py for output directory
+# Run fastqc and ave the output to the specified directory --> check config.py for output directory
 def run_fastqc(fastq_files, out_dir, log_name):
     """Run FastQC on a list of FASTQ files; reports are written to out_dir."""
     cmd = ["fastqc", "-o", str(out_dir), "-t", str(THREADS)]
