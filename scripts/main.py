@@ -88,3 +88,6 @@ def main():
 # Save the trimmed and cleaned files to the specified output directory
 # Generate a summary report of the trimming and cleaning results
 # Check for any errors or warnings in the trimming and cleaning output and notify the user
+
+if __name__ == "__main__":
+    main()
