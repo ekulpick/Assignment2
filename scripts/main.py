@@ -1,8 +1,8 @@
 #import necessary modules
 
-import sys
-from utils import (run_command, check_tools_installed)
-from demux import (find_reads, run_demultiplex)
+from utils import (check_tools_installed)
+from inputs import (find_reads)
+from demux import (run_demultiplex)
 from qc import run_fastqc
 from trim import run_cutadapt
 from config import (
@@ -12,21 +12,11 @@ from config import (
     RAW_DIR,
     TRIMMED_DIR,
     LOG_DIR,
-    THREADS,
-    PHRED_INPUT,
+
     ADAPTER,
     ADAPTER_R1,
     ADAPTER_R2,
-    QUAL_TRIM,
-    MIN_LENGTH,
-    MAPQ_MIN,
-    BASEQ_MIN,
-    PLATFORM,
-    MIN_QUAL,
-    MIN_DP,
-    MAX_MISSING,
-    MIN_MAF,
-    PROJ
+
 )
 
 # Main function to run the workflow

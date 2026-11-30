@@ -1,6 +1,6 @@
 from utils import run_command
 
-from scripts.config import (THREADS,
+from config import (THREADS,
                             LOG_DIR,
                             )
 

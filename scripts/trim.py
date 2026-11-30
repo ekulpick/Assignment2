@@ -1,5 +1,5 @@
 import sys
-from scripts.config import (LOG_DIR,
+from config import (LOG_DIR,
                             PHRED_INPUT,
                             QUAL_TRIM,
                             MIN_LENGTH)

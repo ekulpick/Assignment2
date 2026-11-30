@@ -1,5 +1,5 @@
 import sys
-from scripts.config import (SEQUENCING_MODE,
+from config import (SEQUENCING_MODE,
                             RAW_FASTQ,
                             BARCODES,
                             RAW_DIR,
