@@ -11,7 +11,7 @@ if shutil.which("fastqc") is None:
 else:
     print("FastQC is installed.")
 # Define input files and output directory --> check config.py for input files and output directory
-from config import RAW_FASTQ, FASTQC_RAW_DIR, TRIMMED_DIR, FASTQC_TRIMMED_DIR, ADAPTER, MIN_QUALITY, QUAL_TRIM, MIN_LENGTH
+from scripts.config import RAW_FASTQ, FASTQC_RAW_DIR, TRIMMED_DIR, FASTQC_TRIMMED_DIR, ADAPTER, MIN_QUALITY, QUAL_TRIM, MIN_LENGTH
 # Check if input files exist, prompt user to check file paths if not found
 if not RAW_FASTQ.exists():
     print(f"Input file {RAW_FASTQ} does not exist. Please check the file path.")
