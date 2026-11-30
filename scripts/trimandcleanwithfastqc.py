@@ -16,9 +16,24 @@ from scripts.config import RAW_FASTQ, FASTQC_RAW_DIR, TRIMMED_DIR, FASTQC_TRIMME
 if not RAW_FASTQ.exists():
     print(f"Input file {RAW_FASTQ} does not exist. Please check the file path.")
     sys.exit(1)
-# Check if fastqc is installed, prompt user to install if needed
+else:
+    print(f"Input file {RAW_FASTQ} found.")
 # Run fastqc on input files
 # Save the output to the specified directory --> check config.py for output directory
+def run_command(cmd, log_path):
+    """Run one external program and save everything it prints to a log file."""
+    print("Running:", " ".join(cmd))
+    with open(log_path, "w") as log:
+        try:
+            subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
+        except subprocess.CalledProcessError:
+            sys.exit(f"ERROR: {cmd[0]} failed. Details are in {log_path}")
+
+def run_fastqc(fastq_files, out_dir, log_name):
+    """Run FastQC on a list of FASTQ files; reports are written to out_dir."""
+    cmd = ["fastqc", "-o", str(out_dir), "-t", str(THREADS)]
+    cmd += [str(f) for f in fastq_files]
+    run_command(cmd, LOG_DIR / log_name)
 # Generate a summary report of the fastqc results
 # Check for any errors or warnings in the fastqc output and notify the user
 # Check cutadapt is installed, prompt user to install if needed 
