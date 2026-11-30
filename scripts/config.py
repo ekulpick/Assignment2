@@ -9,6 +9,10 @@ local_bin = str(Path.home() / ".local" / "bin")
 if local_bin not in os.environ.get("PATH", ""):
     os.environ["PATH"] = f"{local_bin}:{os.environ.get('PATH', '')}"
 
+
+# Sequencing mode: "paired", "single", or "iontorrent"
+SEQUENCING_MODE = "iontorrent"
+
 # Inputs
 RAW_FASTQ = PROJ / "data" / "FC20150701_1.fq.gz"         # folder holding raw FASTQ files
 BARCODES = PROJ / "data" / "FC20150701_1_barcodes.txt"   # barcode <TAB/space> output-file-name
