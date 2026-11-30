@@ -34,3 +34,20 @@ def run_command(cmd, log_path, cwd=None):
                 cwd=cwd)
         except subprocess.CalledProcessError:
             sys.exit(f"ERROR: {cmd[0]} failed. Details are in {log_path}")
+def makefolders():
+    """Create output directories if they don't exist."""
+    from config import (OUT_DIR,
+                        RAW_DIR,
+                        DEMUX_DIR,
+                        DEMUX_QC_DIR,
+                        TRIM_DIR,
+                        LOG_DIR
+                        )
+    for folder in (OUT_DIR,
+                   RAW_DIR,
+                   DEMUX_DIR,
+                   DEMUX_QC_DIR,
+                   TRIM_DIR,
+                   LOG_DIR
+                   ):
+        folder.mkdir(parents=True, exist_ok=True)

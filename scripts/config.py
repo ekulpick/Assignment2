@@ -23,10 +23,10 @@ R2_SUFFIX = "_R2.fastq.gz"                               # how read 2 file names
 # Reference genome Soybean Williams 82, assembly Wm82.a2.v1
 REF = PROJ / "refgenome" / "Gmax_275_v2.0.fa"
 
-# Ouputs
+# Outputs
 OUT_DIR = PROJ / "results"
 RAW_DIR = OUT_DIR / "fastqc_raw"
-TRIMMED_DIR = OUT_DIR / "trimmed"
+
 
 # GBS / Ion Torrent workflow sub-folders
 DEMUX_DIR = OUT_DIR / "01_demux"

@@ -1,81 +1,21 @@
 #import necessary modules
 
-from utils import (check_tools_installed)
-from inputs import (find_reads)
-from demux import (run_demultiplex)
-from qc import run_fastqc
-from trim import run_cutadapt
-from config import (
-    OUT_DIR,
-    DEMUX_DIR,
-    DEMUX_QC_DIR,
-    RAW_DIR,
-    TRIMMED_DIR,
-    LOG_DIR,
+from utils import check_tools_installed, makefolders
+from workflows import qc_trim
 
-    ADAPTER,
-    ADAPTER_R1,
-    ADAPTER_R2,
 
-)
-
-# Main function to run the workflow
+# Main function to run the pipeline
 def main():
+    print("Starting sequencing pipeline...")
+    #check dependencies
     check_tools_installed()
- 
-    for folder in (OUT_DIR,
-                   RAW_DIR,
-                   DEMUX_DIR,
-                   DEMUX_QC_DIR,
-                   TRIMMED_DIR,
-                   LOG_DIR
-                   ):
-        folder.mkdir(parents=True, exist_ok=True)
-
-    inputs = find_reads()
-   
-    # Step 1: FastQC on the raw reads
-    if inputs["mode"] == "iontorrent":
-
-        # Demultiplex pooled reads into individual samples
-        demux_fastqs = run_demultiplex(
-            inputs["fastq"],
-            inputs["barcodes"],
-            DEMUX_DIR
-        )
-
-        # FastQC on individual samples
-        run_fastqc(
-            demux_fastqs,
-            DEMUX_QC_DIR,
-            "fastqc_demux.log"
-        )
-        for fastq in demux_fastqs:
-                    run_cutadapt(fastq, TRIMMED_DIR, ADAPTER)
-
-    elif inputs["mode"] == "paired":
-        run_fastqc(
-            [r1 for _, r1, _ in inputs["pairs"]],
-            RAW_DIR,
-            "fastqc_raw_R1.log"
-        )
-
-        run_fastqc(
-            [r2 for _, _, r2 in inputs["pairs"]],
-            RAW_DIR,
-            "fastqc_raw_R2.log"
-        )
-        # Step 2: Cutadapt
-        for r1, r2 in inputs["pairs"]:
-
-            run_cutadapt(r1, TRIMMED_DIR, ADAPTER_R1)
-            run_cutadapt(r2, TRIMMED_DIR, ADAPTER_R2)
-
-    elif inputs["mode"] == "single":
-        run_fastqc(inputs["reads"], RAW_DIR, "fastqc_raw.log")
-         # Step 2: Cutadapt
-        for fastq in inputs["reads"]:
-            run_cutadapt(fastq, TRIMMED_DIR, ADAPTER)
+    print("All required tools are installed.")
+    #create output directories
+    makefolders()
+    print("Output directories created.")
+    # find reads based on sequencing mode and run the appropriate workflow
+    qc_trim()
+    print("Sequencing pipeline completed successfully.")
 
 # Align sequences using BWA
 

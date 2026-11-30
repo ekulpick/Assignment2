@@ -1,7 +1,6 @@
 import sys
 from utils import run_command
 from config import LOG_DIR
-
 #Demultiplex a pooled FASTQ file using SABRE and the provided barcode mapping.
 def run_demultiplex(fastq, barcodes, out_dir):
     """Demultiplex a pooled FASTQ file using SABRE."""
@@ -39,3 +38,4 @@ def run_demultiplex(fastq, barcodes, out_dir):
     print(f"Demultiplexing complete: {len(sample_fastqs)} samples.")
 
     return sample_fastqs
+
