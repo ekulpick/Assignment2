@@ -7,11 +7,13 @@ from pathlib import Path
 # Define input files and output directory --> check config.py for input files and output directory
 from config import (
     RAW_FASTQ,
-    FASTQC_RAW_DIR,
+    RAW_DIR,
     TRIMMED_DIR,
-    FASTQC_TRIMMED_DIR,
+    LOG_DIR,
+    R1_SUFFIX,
+    R2_SUFFIX,
+    THREADS,
     ADAPTER,
-    MIN_QUALITY,
     QUAL_TRIM,
     MIN_LENGTH
 )
@@ -71,14 +73,14 @@ def main():
     check_tools_installed()
     pairs = find_read_pairs()
  
-    for folder in (FASTQC_RAW_DIR, TRIMMED_DIR, FASTQC_TRIMMED_DIR, LOG_DIR):
+    for folder in (RAW_DIR, TRIMMED_DIR, LOG_DIR):
         folder.mkdir(parents=True, exist_ok=True)
  
     # Step 1: QC on the raw reads
     raw_files = []
     for _, r1, r2 in pairs:
         raw_files.extend([r1, r2])
-    run_fastqc(raw_files, FASTQC_RAW_DIR, "fastqc_raw.log")
+    run_fastqc(raw_files, RAW_DIR, "fastqc_raw.log")
 # Generate a summary report of the fastqc results
 # Check for any errors or warnings in the fastqc output and notify the user
 # Check cutadapt is installed, prompt user to install if needed 

@@ -21,9 +21,8 @@ REF = PROJ / "refgenome" / "Gmax_275_v2.0.fa"
 
 # Ouputs
 OUT_DIR = PROJ / "results"
-FASTQC_RAW_DIR = OUT_DIR / "fastqc_raw"
+RAW_DIR = OUT_DIR / "fastqc_raw"
 TRIMMED_DIR = OUT_DIR / "trimmed"
-FASTQC_TRIMMED_DIR = OUT_DIR / "fastqc_trimmed"
 
 # GBS / Ion Torrent workflow sub-folders
 DEMUX_DIR = OUT_DIR / "01_demux"
@@ -39,10 +38,10 @@ ADAPTER = "AGATCGGAAGAGC"
 ADAPTER_R1 = "Paired-end adapter here"
 ADAPTER_R2 = "Other paired end adapter here"
 
-MIN_QUALITY = 20            # trim 3' bases with Phred quality below this
+
 QUAL_TRIM = 20              # trim low-quality 3' bases (Phred < 20)
 MIN_LENGTH = 50             # drop a pair if either read is shorter than this after trimming
-MIN_LEN = 50                # discard reads shorter than this after trimming
+
 
 MAPQ_MIN = 20               # minimum mapping quality used for variant calling
 BASEQ_MIN = 20              # minimum base quality used for variant calling
