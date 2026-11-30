@@ -1,0 +1,36 @@
+
+import shutil
+import subprocess
+import sys
+
+
+# Check if dependencies are installed, prompt user to install if needed
+def check_tools_installed():
+    """Stop early, with a clear message, if a required program is missing."""
+    for tool in ("fastqc",
+                 "cutadapt",
+                 "sabre",
+                 "bwa",
+                 "samtools",
+                 ):
+        if shutil.which(tool) is None:
+            sys.exit(
+                f"ERROR: '{tool}' not found. Is the conda environment with it activated?"
+                )
+        else:
+            print(f"Found {tool} at {shutil.which(tool)}")
+
+# Run an external command and log its output
+def run_command(cmd, log_path, cwd=None):
+    """Run one external program and save everything it prints to a log file."""
+    print("Running:", " ".join(cmd))
+    with open(log_path, "w") as log:
+        try:
+            subprocess.run(
+                cmd,
+                check=True,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                cwd=cwd)
+        except subprocess.CalledProcessError:
+            sys.exit(f"ERROR: {cmd[0]} failed. Details are in {log_path}")
