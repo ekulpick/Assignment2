@@ -30,12 +30,13 @@ TRIMMED_DIR = OUT_DIR / "trimmed"
 
 # GBS / Ion Torrent workflow sub-folders
 DEMUX_DIR = OUT_DIR / "01_demux"
+DEMUX_QC_DIR = DEMUX_DIR / "fastqc_demux"
 TRIM_DIR = OUT_DIR / "02_trimmed"
 BAM_DIR = OUT_DIR / "03_bam"
 VCF_DIR = OUT_DIR / "04_vcf"
 LOG_DIR = OUT_DIR / "logs"
 # Parameters
-THREADS = 4                 # CPU threads; lower it (e.g., 2) on a small laptop
+THREADS = 8                # CPU threads; lower it (e.g., 2) on a small laptop
 PHRED_INPUT = 64            # 64 for Illumina 1.5 (Phred+64); 33 for standard Phred+33
 
 ADAPTER = "AGATCGGAAGAGC"
