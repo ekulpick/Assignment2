@@ -1,10 +1,10 @@
 #import necessary modules
 
-from utils import check_tools_installed, makefolders
-from workflows import qc_trim
-from align import align
-from sambamhandler import sort_all_sams
-from variants import call_variants
+from scripts.utils import check_tools_installed, makefolders
+from scripts.workflows import qc_trim
+from scripts.align import align
+from scripts.sambamhandler import sort_all_sams
+from scripts.variants import call_variants
 
 
 # Main function to run the pipeline

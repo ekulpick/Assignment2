@@ -1,7 +1,7 @@
 # Alignment functions for handling bwa
 import sys
 from pathlib import Path
-from utils import run_command
+from scripts.utils import run_command
 from config import REF, LOG_DIR, VALID_FASTA_EXTS,THREADS, BAM_DIR, PLATFORM
 
 

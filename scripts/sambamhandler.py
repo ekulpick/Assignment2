@@ -2,7 +2,7 @@
 # Sort and index BAM files using SAMtools
 from pathlib import Path
 import sys
-from utils import run_command
+from scripts.utils import run_command
 from config import LOG_DIR, THREADS
 
 

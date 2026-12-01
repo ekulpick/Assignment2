@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 # Project root
-PROJ = Path(__file__).resolve().parent.parent
+PROJ = Path(__file__).resolve().parent
 
 # Add .local/bin to PATH
 local_bin = str(Path.home() / ".local" / "bin")
@@ -14,8 +14,8 @@ if local_bin not in os.environ.get("PATH", ""):
 SEQUENCING_MODE = "iontorrent"
 
 # Inputs
-RAW_FASTQ = PROJ / "data" / "FC20150701_1.fq.gz"         # folder holding raw FASTQ files
-BARCODES = PROJ / "data" / "FC20150701_1_barcodes.txt"   # barcode <TAB/space> output-file-name
+RAW_FASTQ = PROJ / "data" / "example_data.fq.gz"         # folder holding raw FASTQ files
+BARCODES = PROJ / "data" / "example_barcodes.txt"   # barcode <TAB/space> output-file-name
 
 R1_SUFFIX = "_R1.fastq.gz"                               # how read 1 file names end
 R2_SUFFIX = "_R2.fastq.gz"                               # how read 2 file names
@@ -36,6 +36,7 @@ TRIM_DIR = OUT_DIR / "02_trimmed"
 BAM_DIR = OUT_DIR / "03_bam"
 VCF_DIR = OUT_DIR / "04_vcf"
 LOG_DIR = OUT_DIR / "logs"
+
 # Parameters
 THREADS = 16                # CPU threads; lower it (e.g., 2) on a small laptop
 PHRED_INPUT = 64            # 64 for Illumina 1.5 (Phred+64); 33 for standard Phred+33
@@ -43,6 +44,7 @@ PHRED_INPUT = 64            # 64 for Illumina 1.5 (Phred+64); 33 for standard Ph
 ADAPTER = "AGATCGGAAGAGC"
 ADAPTER_R1 = "Paired-end adapter here"
 ADAPTER_R2 = "Other paired end adapter here"
+MAX_MISMATCH = 2            # Max mismatch for sabre barcode matching. Keep at 0 for most specificity.
 
 
 QUAL_TRIM = 20              # trim low-quality 3' bases (Phred < 20)

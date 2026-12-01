@@ -3,6 +3,7 @@
 import sys
 import subprocess
 from pathlib import Path
+from scripts.utils import run_command
 from config import (LOG_DIR,
                     BAM_DIR,
                     REF, THREADS,
@@ -14,7 +15,7 @@ from config import (LOG_DIR,
                     MAX_MISSING,
                     MIN_MAF
                     )
-from utils import run_command
+
 
 # Make a list of BAM files to process
 def make_bam_list(bams):

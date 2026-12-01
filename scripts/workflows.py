@@ -1,10 +1,10 @@
 
 import sys
 from pathlib import Path
-from inputs import find_reads
-from demux import run_demultiplex
-from qc import run_fastqc
-from trim import run_cutadapt, run_cutadapt_paired
+from scripts.inputs import find_reads
+from scripts.demux import run_demultiplex
+from scripts.qc import run_fastqc
+from scripts.trim import run_cutadapt, run_cutadapt_paired
 from config import (
     DEMUX_DIR,
     DEMUX_QC_DIR,

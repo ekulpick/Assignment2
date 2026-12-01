@@ -1,5 +1,5 @@
 from pathlib import Path
-from utils import run_command
+from scripts.utils import run_command
 from config import (THREADS,
                      LOG_DIR
                      )

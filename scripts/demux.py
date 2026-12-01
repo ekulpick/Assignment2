@@ -1,6 +1,6 @@
 import sys
-from utils import run_command
-from config import LOG_DIR
+from scripts.utils import run_command
+from config import LOG_DIR, MAX_MISMATCH
 #Demultiplex a pooled FASTQ file using SABRE and the provided barcode mapping.
 def run_demultiplex(fastq, barcodes, out_dir):
     """Demultiplex a pooled FASTQ file using SABRE."""
@@ -28,7 +28,8 @@ def run_demultiplex(fastq, barcodes, out_dir):
         "se",
         "-f", str(fastq.resolve()),
         "-b", str(barcodes.resolve()),
-        "-u", "unknown.fq"
+        "-u", "unknown.fq",
+        "-m", MAX_MISMATCH
     ]
 
     # Execute SABRE inside the demultiplexing directory
