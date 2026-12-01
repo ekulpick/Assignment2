@@ -36,6 +36,6 @@ def run_fastqc(fastq_files, out_dir, log_name):
     print(f"Running FastQC on {len(missing_reports)} files...")
     
     # Build the FastQC command
-    cmd = ["fastqc", "-o", str(out_dir), "-t", str(THREADS)]
+    cmd = ["fastqc", "--outdir", str(out_dir), "-t", str(THREADS)]
     cmd += [str(f) for f in missing_reports]
     run_command(cmd, LOG_DIR / log_name)

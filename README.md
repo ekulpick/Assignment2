@@ -62,3 +62,20 @@ expected format, as long as the correct inputs are provided.
 # The Tool
 Dependencies:
 Python, sabre, fastqc, cutadapt, bwa, samtools, snpeff
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh -b -p $HOME/miniconda3
+$HOME/miniconda3/bin/conda init bash
+conda create -n gbs-pipeline -c conda-forge -c bioconda python=3.12 fastqc cutadapt sabre bwa samtools bcftools
+conda config --add channels conda-forge
+conda config --add channels bioconda
+conda config --set channel_priority strict
+conda activate gbs-pipeline
+fastqc --version
+cutadapt --version
+sabre
+bwa 2>&1 | head -n 3
+samtools --version | head -n 1
+bcftools --version | head -n 1
+python --version
+conda activate gbs-pipeline
+python3 scripts/main.py
