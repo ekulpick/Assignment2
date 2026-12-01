@@ -3,7 +3,7 @@
 from utils import check_tools_installed, makefolders
 from workflows import qc_trim
 from align import align
-from sambamhandler import samsorter, sort_all_sams
+from sambamhandler import sort_all_sams
 from variants import call_variants
 
 
@@ -31,16 +31,10 @@ def main():
 
     #variant calling and annotation using BCFtools and SnpEff
     call_variants(bams)
+    # Implement for bonus points
+    # Use SnpEff to annotate the filtered variants and generate a final VCF file with functional annotations
     # annotate_variants()
 
-
-
-
-
-
-# Use BCFtools to call variants and filter them based on quality, depth, and missing data thresholds
-
-# Use SnpEff to annotate the filtered variants and generate a final VCF file with functional annotations
 
 if __name__ == "__main__":
     main()

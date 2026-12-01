@@ -180,8 +180,8 @@ def filter_variants_with_funnel(
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
         count = sum(1 for _ in proc.stdout)
         proc.wait()
-        if proc.returncode == 0:
-            sys.exit("label failed")
+        if proc.returncode != 0:
+            sys.exit(f"ERROR: bcftools failed at funnel step '{label}'. Command: {' '.join(cmd)}")
         funnel_rows.append((label, count))
     # 3. Write the funnel summary table
     raw_total = funnel_rows[0][1] or 1

@@ -60,3 +60,10 @@ MIN_QUAL = 30               # minimum variant QUAL
 MIN_DP = 10                 # minimum total depth (all samples) at the site
 MAX_MISSING = 0.8           # keep SNPs genotyped in >= 20% of samples
 MIN_MAF = 0                 # minor allele frequency (0 = no MAF filter; try 0.05)
+
+# snpEff parameters
+ANNOTATION_FILE = None        # path to GFF3/GTF for your reference, or None
+ANNOTATION_FORMAT = "gff3"    # "gff3" or "gtf"
+SNPEFF_DB = "Glycine_max"     # prebuilt database name, or None. Used only if ANNOTATION_FILE is None
+SNPEFF_DIR = OUT_DIR / "05_snpeff"   # project-local data folder and config
+SNPEFF_MEMORY = "4g"          # set for your machine
