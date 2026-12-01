@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 from utils import run_command
-from config import REF, LOG_DIR, VALID_FASTA_EXTS
+from config import REF, LOG_DIR, VALID_FASTA_EXTS,THREADS, BAM_DIR, PLATFORM
 
 
 # Check if refgenome is indexed
@@ -13,6 +13,7 @@ def check_index_status():
         sys.exit(f"ERROR: Reference genome file not found: {REF}")
 
     suffixes = [s.lower() for s in REF.suffixes]
+    # if the last suffix is .gz, drop it; then look at the last remaining suffix.
     ext = suffixes[-2] if suffixes[-1:] == [".gz"] and len(suffixes) >= 2 else (suffixes[-1] if suffixes else "")
     
     if ext not in VALID_FASTA_EXTS:
@@ -37,9 +38,41 @@ def index_reference():
            print("Reference genome indexing completed successfully.")
 
 # Align sequences using BWA
-def align_sample():
-    pass
+def align_sample(fastq, sample_name):
+
+    # Where to write the output BAM files
+    output_sam = BAM_DIR / f"{sample_name}.sam"
+    read_group = f"@RG\\tID:{sample_name}\\tSM:{sample_name}\\tPL:{PLATFORM}"
+    run_command(
+        ["bwa", "mem",
+         "-t", THREADS,
+         "-R", read_group,
+         "-o", output_sam,
+         REF,
+         fastq],
+         LOG_DIR / f"bwa_{sample_name}.log",
+    )
+    if output_sam.exists():
+        print(f"Alignment for sample {sample_name} completed successfully. Output SAM file: {output_sam}")
+    else:
+        sys.exit(f"ERROR: Alignment for sample {sample_name} failed. Check the log file: {LOG_DIR / f'bwa_{sample_name}.log'}")
+    return output_sam
+    
 
 # run it all together
-def align(trimmed_files):
+def align(files, mode):
     check_index_status()
+
+    print(files)
+    sam_list = []
+    if mode == "paired":
+        sys.exit("ERROR: Paired-end mode is not yet implemented. Please use single-end mode.")
+    elif mode == "single":
+        for fastq in files:
+            sample_name = Path(fastq).stem.removesuffix("_trimmed")
+            print(f"Aligning single-end reads for sample: {sample_name}")
+            sam_list.append(align_sample(fastq, sample_name))
+    
+    else:
+        sys.exit(f"ERROR: Unknown sequencing mode '{mode}'. Expected 'single' or 'paired'.")
+    return sam_list

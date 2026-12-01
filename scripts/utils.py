@@ -2,7 +2,15 @@
 import shutil
 import subprocess
 import sys
-
+from config import (OUT_DIR,
+                    RAW_DIR,
+                    DEMUX_DIR,
+                    DEMUX_QC_DIR,
+                    TRIM_DIR,
+                    LOG_DIR,
+                    BAM_DIR,
+                    VCF_DIR
+                    )
 
 # Check if dependencies are installed, prompt user to install if needed
 def check_tools_installed():
@@ -39,18 +47,13 @@ def run_command(cmd, log_path, cwd=None):
             sys.exit(f"ERROR: {cmd[0]} failed. Details are in {log_path}")
 def makefolders():
     """Create output directories if they don't exist."""
-    from config import (OUT_DIR,
-                        RAW_DIR,
-                        DEMUX_DIR,
-                        DEMUX_QC_DIR,
-                        TRIM_DIR,
-                        LOG_DIR
-                        )
     for folder in (OUT_DIR,
                    RAW_DIR,
                    DEMUX_DIR,
                    DEMUX_QC_DIR,
                    TRIM_DIR,
-                   LOG_DIR
+                   LOG_DIR,
+                   BAM_DIR,
+                   VCF_DIR
                    ):
         folder.mkdir(parents=True, exist_ok=True)
