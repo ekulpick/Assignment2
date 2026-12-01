@@ -22,7 +22,7 @@ def main():
     print("FastQC and Cutadapt steps completed successfully.")
 
     # Align sequences using BWA
-    align(files=trimmed["files"], mode=trimmed["mode"])
+    sams = align(files=trimmed["files"], mode=trimmed["mode"])
 
 
 # Sort and index BAM files using SAMtools, clean up intermediate files and delete duplicates if necessary
