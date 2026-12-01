@@ -37,7 +37,7 @@ BAM_DIR = OUT_DIR / "03_bam"
 VCF_DIR = OUT_DIR / "04_vcf"
 LOG_DIR = OUT_DIR / "logs"
 # Parameters
-THREADS = 8                # CPU threads; lower it (e.g., 2) on a small laptop
+THREADS = 16                # CPU threads; lower it (e.g., 2) on a small laptop
 PHRED_INPUT = 64            # 64 for Illumina 1.5 (Phred+64); 33 for standard Phred+33
 
 ADAPTER = "AGATCGGAAGAGC"

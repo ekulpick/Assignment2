@@ -1,12 +1,12 @@
-# SAMBAMhandler.py
+# sambamhandler.py
 # Sort and index BAM files using SAMtools
 from pathlib import Path
 import sys
 from utils import run_command
 from config import LOG_DIR, THREADS
-from main import sams
 
-def sort_and_index_bam(sam_path):
+
+def samsorter(sam_path):
     """Sort one SAM file into an indexed BAM and return the BAM path."""
     sample_name = Path(sam_path).stem
     final_bam = Path(sam_path).with_suffix(".bam")
@@ -34,3 +34,12 @@ def sort_and_index_bam(sam_path):
     else:
         sys.exit(f"ERROR: Sorting and indexing failed for {sample_name}. Check the log files.") 
     return final_bam
+
+def sort_all_sams(sams):
+    """Sort and index all SAM files in the list."""
+    bam_list = []
+    for sam_path in sams:
+        bam_path = samsorter(sam_path)
+        bam_list.append(bam_path)
+    print(len(bam_list), "BAM files are ready for the next step.")
+    return bam_list

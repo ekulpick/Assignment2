@@ -1,5 +1,6 @@
 
 import sys
+from pathlib import Path
 from inputs import find_reads
 from demux import run_demultiplex
 from qc import run_fastqc
@@ -46,6 +47,13 @@ def run_iontorrents(inputs):
 
 def run_paired_end(inputs):
     """Run the paired-end workflow."""
+
+    # Do we need to run FastQC and Cutadapt? Check if trimmed files already exist.
+    
+    if all((TRIM_DIR / f"{Path(r1).stem}_trimmed.fq").exists() and (TRIM_DIR / f"{Path(r2).stem}_trimmed.fq").exists() for _, r1, r2 in inputs["pairs"]):
+        print(f"Skipping Cutadapt for paired-end reads: trimmed files already exist.")
+        return [(TRIM_DIR / f"{Path(r1).stem}_trimmed.fq", TRIM_DIR / f"{Path(r2).stem}_trimmed.fq") for _, r1, r2 in inputs["pairs"]]
+    
     # Step 1: FastQC on raw reads
     run_fastqc(
         [r1 for _, r1, _ in inputs["pairs"]],
@@ -67,11 +75,19 @@ def run_paired_end(inputs):
 
 def run_single_end(inputs):
     """Run the single-end workflow."""
+
+    # Do we need to run FastQC and Cutadapt? Check if trimmed files already exist.
+    trimmed_fastqs = []
+    if all((TRIM_DIR / f"{Path(fastq).stem}_trimmed.fq").exists() for fastq in inputs["reads"]):
+        print(f"Skipping Cutadapt for single-end reads: trimmed files already exist.")
+        return [TRIM_DIR / f"{Path(fastq).stem}_trimmed.fq" for fastq in inputs["reads"]]
+    
     # Step 1: FastQC on raw reads
     run_fastqc(inputs["reads"], RAW_DIR, "fastqc_raw.log")
 
     # Step 2: Cutadapt on each read
-    return trim_all(inputs["reads"], ADAPTER)
+    trimmed_fastqs = trim_all(inputs["reads"], ADAPTER)
+    return trimmed_fastqs
 
 def qc_trim():
     """Select and execute the appropriate sequencing workflow."""

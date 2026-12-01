@@ -4,7 +4,24 @@ from config import LOG_DIR
 #Demultiplex a pooled FASTQ file using SABRE and the provided barcode mapping.
 def run_demultiplex(fastq, barcodes, out_dir):
     """Demultiplex a pooled FASTQ file using SABRE."""
+    
+    # Identify the sample FASTQ files from the barcode mapping
+    sample_fastqs = []
+    with open(barcodes) as f:
+        for line in f:
+            if not line.strip():
+                continue  # Skip empty lines
+            barcode, filename = line.split()
+            sample_fastqs.append(out_dir / filename)
 
+    if not sample_fastqs:
+        sys.exit(f"ERROR: No sample FASTQ files found in barcode mapping: {barcodes}")
+        
+    # Preventing reruns; will cause issues if the user changes the barcode mapping and reruns demux, but this is a simple way to avoid unnecessary work.
+    if all(f.exists() for f in sample_fastqs):
+        print(f"Skipping demultiplexing: {len(sample_fastqs)} sample FASTQ files already exist.")
+        return sample_fastqs
+    
     # Build the SABRE command
     cmd = [
         "sabre",
@@ -21,13 +38,7 @@ def run_demultiplex(fastq, barcodes, out_dir):
         cwd=out_dir
     )
 
-    # Identify the sample FASTQ files from the barcode mapping
-    sample_fastqs = []
-    with open(barcodes) as f:
-        for line in f:
-            barcode, filename = line.split()
-            sample_fastqs.append(out_dir / filename)
-
+    
     # Verify that the expected files exist
     missing = [f for f in sample_fastqs if not f.exists()]
     if missing:

@@ -34,7 +34,7 @@ def check_tools_installed():
 def run_command(cmd, log_path, cwd=None):
     """Run one external program and save everything it prints to a log file."""
     cmd = [str(c) for c in cmd]
-    print("Running:", " ".join(cmd))
+    print(f"Running: {cmd[0]} with {len(cmd) - 1} arguments. Log: {log_path}")
     with open(log_path, "w") as log:
         try:
             subprocess.run(
