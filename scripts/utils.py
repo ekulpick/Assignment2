@@ -12,6 +12,8 @@ def check_tools_installed():
                  "sabre",
                  "bwa",
                  "samtools",
+                 "bcftools",
+                 "snpEff"
                  ):
         if shutil.which(tool) is None:
             sys.exit(
@@ -23,6 +25,7 @@ def check_tools_installed():
 # Run an external command and log its output
 def run_command(cmd, log_path, cwd=None):
     """Run one external program and save everything it prints to a log file."""
+    cmd = [str(c) for c in cmd]
     print("Running:", " ".join(cmd))
     with open(log_path, "w") as log:
         try:

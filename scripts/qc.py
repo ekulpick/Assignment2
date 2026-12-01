@@ -1,8 +1,7 @@
 from utils import run_command
-
 from config import (THREADS,
-                            LOG_DIR,
-                            )
+                     LOG_DIR
+                     )
 
 # Run fastqc and save the output to the specified directory --> check config.py for output directory
 def run_fastqc(fastq_files, out_dir, log_name):

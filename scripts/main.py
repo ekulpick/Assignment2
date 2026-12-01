@@ -2,20 +2,22 @@
 
 from utils import check_tools_installed, makefolders
 from workflows import qc_trim
+from align import align
 
 
 # Main function to run the pipeline
 def main():
     print("Starting sequencing pipeline...")
     #check dependencies
-    check_tools_installed()
-    print("All required tools are installed.")
-    #create output directories
-    makefolders()
-    print("Output directories created.")
-    # find reads based on sequencing mode and run the appropriate workflow
-    qc_trim()
-    print("Sequencing pipeline completed successfully.")
+    # check_tools_installed()
+    # print("All required tools are installed.")
+    # #create output directories
+    # makefolders()
+    # print("Output directories created.")
+    # # find reads based on sequencing mode and run the appropriate workflow
+    trimmed_files = qc_trim()
+    # print("FastQC and Cutadapt steps completed successfully.")
+    align(trimmed_files)
 
 # Align sequences using BWA
 

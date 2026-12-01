@@ -13,6 +13,16 @@ from config import (
     ADAPTER_R1,
     ADAPTER_R2,
 )
+
+def trim_all(fastqs, adapter):
+    """Trim every FASTQ in the list and return paths to trimmed files."""
+    trimmed_fastqs = []
+    for fastq in fastqs:
+        trimmed_fastq = run_cutadapt(fastq, TRIM_DIR, adapter)
+        trimmed_fastqs.append(trimmed_fastq)
+    return trimmed_fastqs
+
+
 #Functions for each sequencing mode: iontorrent, paired-end, and single-end.
 def run_iontorrents(inputs):
     """Run the Ion Torrent workflow."""
@@ -32,8 +42,7 @@ def run_iontorrents(inputs):
     )
 
     # Step 3: Cutadapt on each demultiplexed sample
-    for fastq in demux_fastqs:
-        run_cutadapt(fastq, TRIM_DIR, ADAPTER)
+    return trim_all(demux_fastqs, ADAPTER)
 
 def run_paired_end(inputs):
     """Run the paired-end workflow."""
@@ -50,8 +59,11 @@ def run_paired_end(inputs):
     )
 
     # Step 2: Cutadapt on each pair of reads
+    trimmed_pairs = []
     for sample, r1, r2 in inputs["pairs"]:
-        run_cutadapt_paired(r1, r2, TRIM_DIR, ADAPTER_R1, ADAPTER_R2)
+       res = run_cutadapt_paired(r1, r2, TRIM_DIR, ADAPTER_R1, ADAPTER_R2)
+       trimmed_pairs.append(res)
+    return trimmed_pairs
 
 def run_single_end(inputs):
     """Run the single-end workflow."""
@@ -59,8 +71,7 @@ def run_single_end(inputs):
     run_fastqc(inputs["reads"], RAW_DIR, "fastqc_raw.log")
 
     # Step 2: Cutadapt on each read
-    for fastq in inputs["reads"]:
-        run_cutadapt(fastq, TRIM_DIR, ADAPTER)
+    return trim_all(inputs["reads"], ADAPTER)
 
 def qc_trim():
     """Select and execute the appropriate sequencing workflow."""
@@ -68,12 +79,13 @@ def qc_trim():
         # run the appropriate workflow based on the sequencing mode
         #demultiplexes, runs fastqc, then trims adapters and low-quality bases from reads. 
     if inputs["mode"] == "iontorrent":
-        run_iontorrents(inputs)
+       return {"mode": "single", "files": run_iontorrents(inputs)}
     #Runs fastqc on R1 and R2 reads, then trims adapters and low-quality bases from each pair of reads.
     elif inputs["mode"] == "paired":
-        run_paired_end(inputs)
+       return {"mode": "paired", "files": run_paired_end(inputs)}
     #Runs fastqc on single-end reads, then trims adapters and low-quality bases from each read.
     elif inputs["mode"] == "single":
-        run_single_end(inputs)
+       return {"mode": "single", "files": run_single_end(inputs)}
     else:
         sys.exit(f"ERROR: Unknown sequencing mode: {inputs['mode']}")
+

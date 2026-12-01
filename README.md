@@ -58,3 +58,7 @@ pipeline.
 Flexibility:
 a. The pipeline should work with any FASTQ dataset that conforms to the
 expected format, as long as the correct inputs are provided.
+
+# The Tool
+Dependencies:
+Python, sabre, fastqc, cutadapt, bwa, samtools, snpeff
