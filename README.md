@@ -87,7 +87,7 @@ $HOME/miniconda3/bin/conda init bash
 ```
 Restart shell
 ```
-conda create -n gbs-pipeline -c conda-forge -c bioconda python=3.12 fastqc cutadapt sabre bwa samtools bcftools
+conda create -n gbs-pipeline -c conda-forge -c bioconda python=3.12 fastqc cutadapt sabre bwa samtools bcftools snpEff
 conda config --add channels conda-forge
 conda config --add channels bioconda
 conda config --set channel_priority strict
