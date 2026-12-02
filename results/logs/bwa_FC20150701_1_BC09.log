@@ -1,0 +1,6 @@
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1663 sequences (179766 bp)...
+[M::mem_process_seqs] Processed 1663 reads in 0.609 CPU sec, 0.049 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 16 -R @RG\tID:FC20150701_1_BC09\tSM:FC20150701_1_BC09\tPL:IONTORRENT -o /home/luke/Assignment2/results/03_bam/FC20150701_1_BC09.tmp.sam /home/luke/Assignment2/refgenome/Gmax_275_v2.0.fa /home/luke/Assignment2/results/02_trimmed/FC20150701_1_BC09_trimmed.fq
+[main] Real time: 2.063 sec; CPU: 2.605 sec

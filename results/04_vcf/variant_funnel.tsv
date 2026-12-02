@@ -1,0 +1,7 @@
+Step	Variants	Percent_Remaining
+Raw input	10029	100.00%
+Biallelic SNPs	8962	89.36%
+QUAL >= 30	3990	39.78%
+DP >= 10	208	2.07%
+F_MISSING <= 0.8	183	1.82%
+MAF >= 0	183	1.82%

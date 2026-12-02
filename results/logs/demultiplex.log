@@ -1,0 +1,56 @@
+
+Total FastQ records: 250000
+
+FastQ records for barcode TTCCTACCAGTCGAT: 2338
+FastQ records for barcode CCGCAATCATCGAT: 1551
+FastQ records for barcode TCCTGGCACATCGAT: 3280
+FastQ records for barcode CTGAGTTCCGACGAT: 2307
+FastQ records for barcode CCTTAGAGTTCGAT: 1344
+FastQ records for barcode TTCCTGCTTCACGAT: 2422
+FastQ records for barcode TCACTCGGATCGAT: 1928
+FastQ records for barcode TCTAGCTCTTCGAT: 2445
+FastQ records for barcode TCCTTGATGTTCGAT: 2065
+FastQ records for barcode TCCTAGAACACGAT: 2177
+FastQ records for barcode TCTGGCAACGGCGAT: 4304
+FastQ records for barcode TCCACCTCCTCGAT: 2639
+FastQ records for barcode CCGGAGAATCGCGAT: 1467
+FastQ records for barcode CTGGCAATCCTCGAT: 2102
+FastQ records for barcode CCGCATGGAACGAT: 1137
+FastQ records for barcode TTGAGCCTATTCGAT: 1884
+FastQ records for barcode CGGACAATGGCGAT: 2873
+FastQ records for barcode TCCTAACATAACGAT: 2382
+FastQ records for barcode TTCTAAGAGACGAT: 2244
+FastQ records for barcode TAAGGCAACCACGAT: 2309
+FastQ records for barcode TCAGTCCGAACGAT: 2587
+FastQ records for barcode TGGAGCTTCCTCGAT: 2640
+FastQ records for barcode TTGGAGGCCAGCGAT: 3273
+FastQ records for barcode CTTGACACCGCGAT: 2826
+FastQ records for barcode TCGCATCGTTCGAT: 2949
+FastQ records for barcode TTCTCATTGAACGAT: 2461
+FastQ records for barcode TCTTACACACGAT: 2316
+FastQ records for barcode CGAGGTTATCGAT: 1456
+FastQ records for barcode TCGACCACTCGAT: 3081
+FastQ records for barcode ATCCGGAATCGAT: 2886
+FastQ records for barcode AACCATCCGCGAT: 3798
+FastQ records for barcode TTACAACCTCGAT: 3072
+FastQ records for barcode CCTGAGATACGAT: 1849
+FastQ records for barcode AACCTCATTCGAT: 1462
+FastQ records for barcode TGCCACGAACGAT: 3286
+FastQ records for barcode TTCGAGACGCGAT: 2599
+FastQ records for barcode TCGCAATTACGAT: 2387
+FastQ records for barcode CAGATCCATCGAT: 1961
+FastQ records for barcode TTAGTCGGACGAT: 1722
+FastQ records for barcode AGGCAATTGCGAT: 1598
+FastQ records for barcode TCTATTCGTCGAT: 1911
+FastQ records for barcode TCTGGATGACGAT: 2274
+FastQ records for barcode TCTAGAGGTCGAT: 2919
+FastQ records for barcode TTGGAGTGTCGAT: 1854
+FastQ records for barcode TCTAACGGACGAT: 3332
+FastQ records for barcode TAGGTGGTTCGAT: 2242
+FastQ records for barcode TCCTCGAATCGAT: 2127
+FastQ records for barcode CTGACCGAACGAT: 1884
+
+FastQ records with no barcode match: 136050
+
+Number of mismatches allowed: 2
+
