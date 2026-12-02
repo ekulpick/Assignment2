@@ -21,7 +21,7 @@ def check_tools_installed():
                  "bwa",
                  "samtools",
                  "bcftools",
-                 "snpEff"
+                 #"snpEff"
                  ):
         if shutil.which(tool) is None:
             sys.exit(
