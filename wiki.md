@@ -42,8 +42,8 @@ The script creates results/, results/fastqc_raw/, 01_demux/, 01_demux/fastqc_dem
 ## Step 3 is dependent on the source of your fastq files  
 Ion Torrent: Checks that RAW_FASTQ (one pooled file) and BARCODES exist. Returns {mode, fastq, barcodes}.
 Paired: Globs *_R1.fastq.gz in RAW_DIR, derives the sample name, and requires the matching _R2.fastq.gz. Returns (sample, r1, r2) tuples.
-Single: Takes every .fastq.gz, .fq.gz, .fastq, or .fq file in RAW_DIR.
-### Errors (all stop the run):
+Single: Takes every .fastq.gz, .fq.gz, .fastq, or .fq file in RAW_DIR.  
+Errors (all stop the run):
 ERROR: Input FASTQ not found: <path>: wrong RAW_FASTQ path.
 ERROR: Barcode file not found: <path>: wrong BARCODES path.
 ERROR: Missing R2 partner for <file>: R1 and R2 names don't match, or R1_SUFFIX/R2_SUFFIX don't fit your file names.
@@ -53,29 +53,30 @@ ERROR: Unknown sequencing mode: a typo in SEQUENCING_MODE.
 IONTORRENT requires demultiplexing.  
 Inputs: The pooled FASTQ and the barcode file. Each line must have exactly two whitespace-separated columns: barcode output_filename  
 Outputs: One file per name in the barcode file, plus unknown.fq for reads with no barcode match.  
-The log is logs/demultiplex.log.
-Then FastQC runs and outputs <name>_fastqc.html and <name>_fastqc.zip per file.
-Errors:
-ERROR: fastqc failed. Details are in logs/<log>: open the log. Common causes are an output folder that doesn't exist (makefolders() creates it), an unreadable input path, or running out of memory with a high THREADS. FastQC uses roughly 250 MB per thread by default, so THREADS = 16 can need about 4 GB.
-An empty input file, such as a barcode with no reads, may make FastQC fail or skip it. Check demultiplex.log and the file size.
+The log is logs/demultiplex.log.  
+Then FastQC runs and outputs <name>_fastqc.html and <name>_fastqc.zip per file.  
+Errors:  
+ERROR: fastqc failed. Details are in logs/<log>: open the log. Common causes are an output folder that doesn't exist (makefolders() creates it), an unreadable input path, or running out of memory with a high THREADS. FastQC uses roughly 250 MB per thread by default, so THREADS = 16 can need about 4 GB.  
+An empty input file, such as a barcode with no reads, may make FastQC fail or skip it. Check demultiplex.log and the file size.  
 Finally, cutadapt runs and outputs results/02_trimmed/<stem>_trimmed.fq. The per-sample log is logs/cutadapt_<stem>.log. This is where FastQC's summaries can be found.  
-## Step 5 is align with BWA
+## Step 5 is align with BWA  
 BWA checks if the reference genome exists (hint: REF) and indexes it if not already indexed. This just checked file suffixes so delete all the files in the directory if changing reference genomes, not just the .fa.  
-bwa mem then aligns the samples and outputs results/03_bam/<sample>.sam, written to a .tmp.sam file first and renamed once BWA succeeds. The log is logs/bwa_<sample>.log. It skips unknown.fq. It also skips if it detects the final .bam and .bam.bai files already.  
-Errors:
-ERROR: bwa failed. Details are in logs/bwa_<sample>.log: check the log.
-ERROR: Paired-end mode is not yet implemented: align() deliberately stops for paired data. Paired mode runs QC and trimming but can't go further yet, sorry.
-ERROR: Unknown sequencing mode: align() received something other than single or paired. Ion Torrent data arrives here as single.
+bwa mem then aligns the samples and outputs results/03_bam/<sample>.sam, written to a .tmp.sam file first and renamed once BWA succeeds. The log is logs/bwa_<sample>.log. It skips unknown.fq. It also skips if it detects the final .bam and .bam.bai files already.   
+Errors:  
+ERROR: bwa failed. Details are in logs/bwa_<sample>.log: check the log.  
+ERROR: Paired-end mode is not yet implemented: align() deliberately stops for paired data. Paired mode runs QC and trimming but can't go further yet, sorry.  
+ERROR: Unknown sequencing mode: align() received something other than single or paired. Ion Torrent data arrives here as single.  
 samtools sort converts .sam files into sorted indexed files as results/03_bam/<sample>.bam and <sample>.bam.bai. SAM files are deleted after this step succeeds.  
-Errors:
-ERROR: samtools failed. Details are in logs/samtools_sort_<sample>.log: check the log. For large data, lower THREADS if the job is killed.
-ERROR: Sorting and indexing failed: the BAM or index is missing after the commands ran.
+Errors:  
+ERROR: samtools failed. Details are in logs/samtools_sort_<sample>.log: check the log. For large data, lower THREADS if the job is killed.  
+ERROR: Sorting and indexing failed: the BAM or index is missing after the commands ran.  
 ## Step 6 variant calling and filtering
 All BAMs go into one mpileup run, so the VCF has one column per sample, named from each BAM's read group. The script re-counts the variants after each cumulative filter and writes a table with step, count, and percent remaining.  
-Errors:
-BAM list file not found / Input VCF file not found / Called VCF file not found: an earlier step didn't produce its output.
-ERROR: bcftools failed...: check mpileup.log, call.log, or filter_variants.log. A common cause is a missing .fai or an unindexed BAM.
-ERROR: bcftools failed at funnel step '<label>'
+Errors:  
+BAM list file not found / Input VCF file not found / Called VCF file not found: an earlier step didn't produce its output.  
+ERROR: bcftools failed...: check mpileup.log, call.log, or filter_variants.log. A common cause is a missing .fai or an unindexed BAM.  
+## Step 6 annotations  
+Not yet implemented but will annotate the .vcf using snpEff
 
 ## Config.py
 The config file holds all the values one might like to change.  
